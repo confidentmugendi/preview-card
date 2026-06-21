@@ -1,0 +1,102 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #0a0c1b;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+/* Main container */
+body > div:first-of-type {
+  background-color: #1c1938;
+  color: white;
+  display: flex;
+  max-width: 1000px;
+  border-radius: 12px;
+  overflow: clip;
+}
+
+/* Direct children of the main container */
+body > div:first-of-type > div {
+  flex: 1;
+}
+
+body > div:first-of-type > div:first-child {
+  padding: 60px;
+}
+
+body > div:first-of-type > div:last-child {
+  position: relative;
+}
+
+/* body > div:first-of-type > div:last-child div {
+  background-color: rgb(155, 99, 195, 0.6);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  bottom: 0;
+} */
+
+/* Create overlay using pseudo elements */
+body > div:first-of-type > div:last-child::before {
+  content: "";
+  background-color: rgb(155, 99, 195, 0.6);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+
+  /* Same as top,left,right,bottom */
+  inset: 0;
+}
+
+h1 span {
+  color: purple;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Stats container */
+body > div:first-of-type > div:first-child > div:first-of-type {
+  display: flex;
+  /* border: 1px solid red; */
+  justify-content: space-between;
+  margin-top: 60px;
+}
+
+/* Individual statistic */
+body > div:first-of-type > div:first-child > div:first-of-type div {
+  display: flex;
+  flex-direction: column;
+  /* border: 1px solid green; */
+}
+
+body > div:first-of-type > div:first-child > div:first-of-type div h2 {
+  order: 1;
+  font-size: 14px;
+  color: lightgray;
+  text-transform: uppercase;
+}
+
+body > div:first-of-type > div:first-child > div:first-of-type div p {
+  font-size: 30px;
+  font-weight: 700;
+}
+
+/* Discover....paragraph */
+body > div:first-of-type > div:first-child > p {
+  margin-top: 24px;
+  color: rgb(255, 255, 255, 0.7);
+}
